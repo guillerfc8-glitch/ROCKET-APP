@@ -174,7 +174,7 @@ footer{border-top:1px solid #ffffff13;text-align:center;padding:23px 0;color:#77
 .detail-content{padding:26px;clear:both}.detail-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
 .detail-visual{height:280px;background:radial-gradient(circle,#2a374a,#0b1018 72%);border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;padding:15px;overflow:hidden}
 .detail-visual img{width:100%;height:100%;object-fit:contain;display:block}.detail-visual .mouse-photo-wrap,.detail-visual .mp-photo-wrap{width:100%;height:100%;display:grid;place-items:center}.detail-visual .mouse-product-photo,.detail-visual .mp-product-photo{max-width:100%;max-height:100%;object-fit:contain}
-.detail-kicker{font-size:10px;letter-spacing:2px;color:var(--red);font-weight:900}.detail-title{font:900 clamp(30px,5vw,48px)/.98 'Barlow Condensed';margin:10px 0}.detail-description{font-size:12px;color:#c4cedb;line-height:1.8}.detail-specs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}.detail-spec{background:#ffffff08;border:1px solid var(--line);border-radius:8px;padding:12px}.detail-spec b{display:block;color:#91a0b5;font-size:9px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}.detail-spec span{font-size:11px;line-height:1.5}.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.detail-kicker{font-size:10px;letter-spacing:2px;color:var(--red);font-weight:900}.detail-title{font:900 clamp(30px,5vw,48px)/.98 'Barlow Condensed';margin:10px 0}.detail-description{font-size:12px;color:#c4cedb;line-height:1.8}.detail-specs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}.detail-advice{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.detail-advice .detail-spec{padding:10px}.detail-advice .detail-spec span{font-size:10px}.detail-spec{background:#ffffff08;border:1px solid var(--line);border-radius:8px;padding:12px}.detail-spec b{display:block;color:#91a0b5;font-size:9px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}.detail-spec span{font-size:11px;line-height:1.5}.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
 @media(max-width:650px){.detail-top{grid-template-columns:1fr}.detail-visual{height:220px}.detail-content{padding:18px}.detail-specs{grid-template-columns:1fr 1fr}}
 
 
@@ -184,9 +184,34 @@ footer{border-top:1px solid #ffffff13;text-align:center;padding:23px 0;color:#77
 .favorite-remove{background:#273244;color:#fff;border:1px solid #3b4a60}
 .favorite-empty{grid-column:1/-1;background:var(--panel);border:1px dashed var(--line);border-radius:13px;padding:35px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
 @media(max-width:570px){#favorites .cards{grid-template-columns:1fr}}
+
+/* Acceso de bienvenida */
+#welcomeGate{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 20%,#49202c 0%,#15131c 42%,#07090e 100%);transition:opacity .45s ease,visibility .45s ease}
+#welcomeGate.leaving{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-panel{width:min(760px,100%);text-align:center;padding:clamp(28px,6vw,62px);border:1px solid #8e3b4b;border-radius:22px;background:linear-gradient(145deg,#1b202dE8,#0b1019F2);box-shadow:0 25px 100px #000b}
+.welcome-mark{font-size:12px;letter-spacing:5px;font-weight:900;color:#c5cfdd}
+.welcome-mark span{color:var(--red)}
+.welcome-title{font:900 clamp(58px,11vw,108px)/.86 'Barlow Condensed';margin:28px 0 18px}
+.welcome-title span{color:var(--red)}
+.welcome-copy{max-width:510px;margin:0 auto;color:var(--muted);font-size:12px;line-height:1.9}
+.welcome-enter{margin-top:30px;min-width:220px;padding:17px 25px;font-size:12px;box-shadow:0 8px 30px #f43b4d40}
+.welcome-line{width:64px;height:3px;background:var(--red);margin:24px auto 0;border-radius:4px}
+#headsets .card p{min-height:58px}
+.headset-photo{width:100%;height:100%;object-fit:contain;display:block}
+@media(max-width:570px){.welcome-panel{padding:30px 20px}.welcome-enter{width:100%}}
+
 </style>
 </head>
 <body>
+<div id="welcomeGate" aria-label="Bienvenido a Rocket App">
+ <div class="welcome-panel">
+  <div class="welcome-mark">ROCKET <span>APP</span> · CONTROLLER LAB</div>
+  <div class="welcome-title">BIENVENIDO A<br><span>ROCKET APP.</span></div>
+  <p class="welcome-copy">Tu espacio para descubrir y comparar mandos, teclados, ratones, mousepads y cascos gaming. Encuentra el equipo que encaja contigo.</p>
+  <button class="btn primary welcome-enter" onclick="enterSite()">ENTRAR A LA WEB →</button>
+  <div class="welcome-line"></div>
+ </div>
+</div>
 <header>
  <div class="logo">ROCKET <span>APP</span> <small>CONTROLLER LAB</small></div>
  <nav class="nav">
@@ -195,6 +220,7 @@ footer{border-top:1px solid #ffffff13;text-align:center;padding:23px 0;color:#77
    <button data-page="keyboards">TECLADOS</button>
   <button data-page="mice">RATONES</button>
    <button data-page="mousepads">MOUSEPADS</button>
+  <button data-page="headsets">CASCOS</button>
   <button data-page="favorites">♥ FAVORITOS</button>
   <button data-page="compare">COMPARAR</button>
   <button data-page="test">TEST</button>
@@ -209,7 +235,7 @@ footer{border-top:1px solid #ffffff13;text-align:center;padding:23px 0;color:#77
  <div class="hero">
   <div class="eyebrow">THE ULTIMATE CONTROLLER DATABASE</div>
   <h1>CHOOSE YOUR<br><span>PERFECT PAD.</span></h1>
-  <p>Explora mandos, teclados y 21 ratones seleccionados para jugar de forma casual o competitiva.</p>
+  <p>Explora mandos, teclados, ratones, mousepads y cascos gaming seleccionados para jugar de forma casual o competitiva.</p>
   <div class="pills">
    <span class="pill">🎯 AIM</span><span class="pill">⚡ MECHANICS</span><span class="pill">🧠 GAME SENSE</span><span class="pill">🏆 COMPETITIVE</span>
   </div>
@@ -241,6 +267,7 @@ footer{border-top:1px solid #ffffff13;text-align:center;padding:23px 0;color:#77
    <article class="guide"><div class="number">02</div><h3>Catálogo de teclados</h3><p>Explora formatos compactos, TKL y completos, con opciones magnéticas y mecánicas.</p><button class="btn secondary" onclick="go('keyboards')">VER TECLADOS →</button></article>
     <article class="guide"><div class="number">03</div><h3>Mousepads</h3><p>20 superficies: desde control para sensibilidad baja hasta opciones rápidas y glasspads.</p><button class="btn secondary" onclick="go('mousepads')">VER MOUSEPADS →</button></article><article class="guide"><div class="number">04</div><h3>Comparador</h3><p>Compara dos dispositivos del mismo tipo y descubre sus diferencias.</p><button class="btn secondary" onclick="go('compare')">COMPARAR →</button></article>
    <article class="guide"><div class="number">05</div><h3>Recomendador</h3><p>Encuentra un mando según tu estilo y tus preferencias.</p><button class="btn primary" onclick="go('test')">HACER TEST →</button></article>
+    <article class="guide"><div class="number">06</div><h3>Cascos gaming</h3><p>Compara modelos con cable e inalámbricos de marcas conocidas.</p><button class="btn secondary" onclick="go('headsets')">VER CASCOS →</button></article>
   </div>
  </div>
 </section>
@@ -342,11 +369,30 @@ footer{border-top:1px solid #ffffff13;text-align:center;padding:23px 0;color:#77
  </div>
 </section>
 
+<!-- CATÁLOGO DE CASCOS GAMING -->
+<section class="page" id="headsets">
+ <div class="section">
+  <div class="heading">
+   <div><div class="eyebrow">HEADSET DATABASE · GAMING & ESPORTS</div><h2>CATÁLOGO DE CASCOS GAMING</h2></div>
+   <p>Modelos conocidos para competitivo y uso diario, desde opciones económicas con cable hasta auriculares inalámbricos prémium. Cada producto tiene su ficha independiente.</p>
+  </div>
+  <div class="tools">
+   <input class="search" id="hSearch" placeholder="Buscar casco, modelo o marca...">
+   <select class="filter" id="hBrand"><option value="all">Todas las marcas</option><option>Logitech G</option><option>HyperX</option><option>SteelSeries</option><option>Razer</option><option>Corsair</option></select>
+   <select class="filter" id="hConnection"><option value="all">Cualquier conexión</option><option value="Cable">Con cable</option><option value="Inalámbrico">Inalámbricos</option></select>
+   <select class="filter" id="hRange"><option value="all">Todos los precios</option><option value="Económico">Económicos</option><option value="Calidad-precio">Calidad-precio</option><option value="Prémium">Prémium</option></select>
+  </div>
+  <div class="counter" id="hCounter"></div>
+  <div class="cards" id="headsetCards"></div>
+  <p class="note">Los precios son orientativos y pueden cambiar según la tienda, la oferta y la versión. La valoración general no es una puntuación fija: revisa las opiniones recientes de la tienda antes de comprar.</p>
+ </div>
+</section>
+
 <!-- COMPARADOR -->
 <section class="page" id="compare">
  <div class="section">
   <div class="heading"><div><div class="eyebrow">HEAD TO HEAD</div><h2 id="compareTitle">COMPARADOR DE MANDOS</h2></div><p>Escoge el tipo de producto y compara hasta dos modelos a la vez.</p></div>
-  <div class="tools"><select class="filter" id="compareType"><option value="pad">Comparar mandos</option><option value="keyboard">Comparar teclados</option><option value="mouse">Comparar ratones</option><option value="mousepad">Comparar mousepads</option></select></div>
+  <div class="tools"><select class="filter" id="compareType"><option value="pad">Comparar mandos</option><option value="keyboard">Comparar teclados</option><option value="mouse">Comparar ratones</option><option value="mousepad">Comparar mousepads</option><option value="headset">Comparar cascos</option></select></div>
   <div class="compare-layout">
    <div class="compare-box"><h3 id="compareLabelA">MANDO A</h3><select class="filter" id="compareA"></select><div id="detailA"></div></div>
    <div class="compare-box"><h3 id="compareLabelB">MANDO B</h3><select class="filter" id="compareB"></select><div id="detailB"></div></div>
@@ -453,7 +499,7 @@ footer{border-top:1px solid #ffffff13;text-align:center;padding:23px 0;color:#77
 
 <footer>
  ROCKET APP · CONTROLLER LAB<br>
- Catálogo informativo independiente · 30 mandos, 30 teclados y 21 ratones seleccionados.<br>
+ Catálogo informativo independiente · mandos, teclados, ratones, mousepads y cascos gaming seleccionados.<br>
  Las fotos se cargan desde sus fuentes originales y pueden cambiar si el servidor externo las modifica. Consulta siempre la ficha del fabricante.
 </footer>
 
@@ -492,7 +538,13 @@ const P=[
 {id:"fusionpro4",name:"PowerA Fusion Pro 4",brand:"PowerA",platform:["PC","Xbox"],range:"value",back:4,sticks:"Hall Effect",buttons:"Tradicionales",triggers:"Hall Effect con topes",connection:"Cable USB-C",features:["back","hall"],price:"Calidad-precio",img:"https://multiplayer.net-cdn.it/thumbs/images/2024/10/05/powera-fusion-pro-4_3_jpeg_1400x0_q85.jpg",url:"https://www.powera.com/",desc:"Mando cableado con cuatro botones traseros y sticks Hall Effect."},
 {id:"envisionpro",name:"SCUF Envision Pro",brand:"SCUF",platform:["PC"],range:"premium",back:4,sticks:"Hall Effect Endurance",buttons:"Omron mecánicos",triggers:"Instantáneos ajustables",connection:"USB-C / Slipstream",features:["back","hall","mechanical","wireless"],price:"Gama prémium",img:"https://res.cloudinary.com/scuf-pwa/image/upload/v1759865534/envision-pro-whiteblack-front-pc-controller-750x750_2x_ds6bus.png",url:"https://www.scufgaming.com/eu/en/p/scuf-envision-pro-white-black-he",desc:"Mando para PC con cuatro paletas, teclas G y gatillos de modo dual."},
 {id:"victrixgambit",name:"Victrix Gambit Prime",brand:"Victrix",platform:["PC","Xbox"],range:"value",back:2,sticks:"Potenciómetros",buttons:"Tradicionales",triggers:"Analógicos",connection:"Cable USB",features:["back"],price:"Calidad-precio",img:"https://pimcdn.sharafdg.com/cdn-cgi/image/width%3D1000%2Cheight%3D1000%2Cfit%3Dpad%2Cformat%3Dwebp%2Cquality%3D70/images/S500924709_1?1742972292%3Fg=0",url:"https://www.turtlebeach.com/",desc:"Mando cableado de torneo con perfiles y controles adicionales para Xbox y PC."},
-{id:"direwolf3",name:"Flydigi Direwolf 3",brand:"Flydigi",platform:["PC","Switch"],range:"budget",back:2,sticks:"Hall Effect (palancas Flydigi)",buttons:"Silicona",triggers:"Hall Effect",connection:"Cable / Bluetooth / 2.4 GHz",features:["back","hall","wireless"],price:"Económico",img:"https://www.whatgeek.com/cdn/shop/files/Flydigi_Direwolf_3_Gaming_Controller_1.jpg?v=1744683597&width=4096",url:"https://www.flydigi.com/",desc:"Mando asequible con dos macros traseras, gatillos Hall Effect y polling rate anunciado de 1.000 Hz."}
+{id:"direwolf3",name:"Flydigi Direwolf 3",brand:"Flydigi",platform:["PC","Switch"],range:"budget",back:2,sticks:"Hall Effect (palancas Flydigi)",buttons:"Silicona",triggers:"Hall Effect",connection:"Cable / Bluetooth / 2.4 GHz",features:["back","hall","wireless"],price:"Económico",img:"https://www.whatgeek.com/cdn/shop/files/Flydigi_Direwolf_3_Gaming_Controller_1.jpg?v=1744683597&width=4096",url:"https://www.flydigi.com/",desc:"Mando asequible con dos macros traseras, gatillos Hall Effect y polling rate anunciado de 1.000 Hz."},
+{id:"switch2pro",name:"Nintendo Switch 2 Pro Controller",brand:"Nintendo",platform:["Switch"],range:"premium",back:2,sticks:"Potenciómetros",buttons:"Tradicionales",triggers:"Digitales",connection:"Bluetooth / USB-C",features:["back","wireless"],price:"Gama prémium",img:"https://www.nintendo.com/my/hardware/switch2/accessories/assets/img/top/controller_switcher_img01.png",url:"https://www.nintendo.com/es-es/Hardware/Nintendo-Switch-2/Accesorios-de-Nintendo-Switch-2/Nintendo-Switch-2-Accesorios-2785629.html",desc:"Mando oficial para Switch 2 con vibración HD 2, controles de movimiento, botón C, dos botones GL/GR asignables y conector de audio. No es compatible con la Switch original."},
+{id:"ultimate2bt",name:"8BitDo Ultimate 2 Bluetooth",brand:"8BitDo",platform:["Switch"],range:"premium",back:2,sticks:"TMR",buttons:"Táctiles",triggers:"Hall Effect con modo alternativo",connection:"Bluetooth / 2.4 GHz / USB",features:["back","tmr","hall","wireless"],price:"Gama prémium",img:"https://www.8bitdo.com/images/2025/ultimate-2-bluetooth/ultimate-2-bluetooth-blank.png",url:"https://www.8bitdo.com/ultimate-2-bluetooth-controller/",desc:"Mando de gama alta para Switch y Switch 2 (con firmware compatible), con sticks TMR, dos botones traseros, anillos RGB y base de carga."},
+{id:"xboxwirelesscarbon2026",name:"Xbox Wireless Controller – Carbon Black",brand:"Xbox",platform:["PC","Xbox"],range:"basic",back:0,sticks:"Potenciómetros",buttons:"Tradicionales",triggers:"Analógicos",connection:"Xbox Wireless / Bluetooth / USB-C",features:["wireless"],price:"Básico",img:"https://cms-assets.xboxservices.com/assets/c7/ec/c7eca6be-16a2-4d7b-8bd6-00c02af1f1b5.jpg?n=171693618_Feature-0_1040x700.jpg",url:"https://www.xbox.com/es-ES/accessories/controllers/xbox-wireless-controller",desc:"Mando estándar de Xbox con agarre texturizado, cruceta híbrida y botón Compartir. Compatible con Xbox Series X|S, Xbox One y PC Windows."},
+{id:"gamesirkaleid",name:"GameSir Kaleid",brand:"GameSir",platform:["PC","Xbox"],range:"value",back:2,sticks:"Hall Effect",buttons:"Micro switch",triggers:"Hall Effect con topes",connection:"USB-C con cable",features:["back","hall","mechanical"],price:"Calidad-precio",img:"https://gamesir.com/cdn/shop/files/Kaleid_01.jpg",url:"https://gamesir.com/products/gamesir-kaleid",desc:"Mando con cable para Xbox y PC, sticks y gatillos Hall Effect, dos botones traseros y carcasa transparente con iluminación."},
+{id:"dualsense2026",name:"Sony DualSense Wireless Controller",brand:"Sony",platform:["PS5","PC"],range:"value",back:0,sticks:"Potenciómetros",buttons:"Tradicionales",triggers:"Adaptativos",connection:"Bluetooth / USB-C",features:["wireless"],price:"Calidad-precio",img:"https://gmedia.playstation.com/is/image/SIEPDC/DualsenseController-VolcanicRed03-16x9-01-28feb26$en?$800px--t$=",url:"https://www.playstation.com/es-es/accessories/dualsense-wireless-controller/",desc:"Mando oficial de PS5 con respuesta háptica, gatillos adaptativos y micrófono integrado. En PC algunas funciones dependen del juego y de la conexión."}
+
 ];
 
 
@@ -563,7 +615,7 @@ const MOUSE_IMAGES={
 'viper-v3-pro':'https://www.cclonline.com/images/shopblocks/Viper_V3_Pro_V1.png',
 'deathadder-v4-pro':'https://assets.umart.com.au/newsite/images/202507/source_img/Razer-DeathAdder-V4-Pro-Wireless-Esports-Gaming-Mouse-White-RZ01-05330200-6.jpg',
 'deathadder-v3-hs':'https://media.binglee.com.au/cdn-cgi/image/fit%3Dscale-down%2Cf%3Dauto%2Cw%3D1200/e/f/a/9/efa96a648fa8be9ddefdeca7e2a72a544eba54b6_Razer_RZ01_05140100_Mice_Hero_1.jpg',
-'pulsar-x2v2':'https://img.danawa.com/prod_img/500000/897/511/img/28511897_1.jpg?_v=20231004093918&shrink=360%3A360',
+'pulsar-x2v2':'https://www.pulsar.gg/cdn/shop/files/X2_v2_Wireless_Mouse_Medium_Black_001_large.png?v=1758619152',
 'pulsar-x2h':'https://down-th.img.susercontent.com/file/th-11134207-7ras9-m0mva05ib7i250',
 'pulsar-xlite-v4':'https://www.phongcachxanh.vn/cdn/shop/files/chu-t-khong-day-sieu-nh-pulsar-xlite-v4-h-tr-8k-polling-rate-42365891838197.jpg?v=1732175066',
 'lamzu-maya-x':'https://mks.blr1.cdn.digitaloceanspaces.com/uploads/2024/09/MayaX8K-2.webp',
@@ -607,7 +659,19 @@ const MP=[
 ];
 
 
-// Fotografías reales de producto (CDN de fabricantes o tiendas que muestran el modelo exacto).
+
+const H=[
+{id:"g435",name:"Logitech G435 LIGHTSPEED",brand:"Logitech G",connection:"Inalámbrico",range:"Económico",price:"50–70 €",drivers:"40 mm",mic:"Micrófonos duales integrados",compatibility:"PC, PlayStation, Switch y móvil (según conexión)",img:"https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g435/2025/gallery/g435-3qtr-front-left-angle-black-gallery-1.png",url:"https://www.logitech.com/es-es/shop/p/g435-wireless-bluetooth-gaming-headset",desc:"Muy ligero y sencillo para jugar y usar a diario. Ofrece LIGHTSPEED y Bluetooth, con micrófonos integrados en lugar de brazo externo.",bestFor:"Uso diario, juegos casuales y sesiones largas por su poco peso.",worseFor:"Competitivo exigente si necesitas un micrófono de brazo.",pros:"Muy ligero; inalámbrico con Bluetooth y LIGHTSPEED.",cons:"Micrófonos integrados y sonido menos enfocado al competitivo."},
+{id:"blacksharkv2x",name:"Razer BlackShark V2 X",brand:"Razer",connection:"Cable",range:"Económico",price:"40–80 €",drivers:"Razer TriForce 50 mm",mic:"Cardioide HyperClear",compatibility:"PC, PlayStation, Xbox, Switch y móvil mediante 3,5 mm",img:"https://medias-p1.phoenix.razer.com/sys-master-phoenix-images-container/h47/h6d/9081232326686/Phoenix-Gallery-Blackshark-V2-X-1500x1000-4.jpg",url:"https://www.razer.com/es-es/gaming-headsets/razer-blackshark-v2-x",desc:"Auriculares con cable muy conocidos para competitivo, con diseño ligero, almohadillas circumaurales y micrófono cardioide. La conexión analógica facilita usarlos en varias plataformas.",bestFor:"FPS y competitivo con presupuesto ajustado.",worseFor:"Si quieres libertad inalámbrica o funciones avanzadas.",pros:"Ligero; conexión 3,5 mm y compatible con varias plataformas.",cons:"Cable; menos funciones que modelos más caros."},
+{id:"cloudiii",name:"HyperX Cloud III Wireless",brand:"HyperX",connection:"Inalámbrico",range:"Calidad-precio",price:"100–160 €",drivers:"53 mm angulados",mic:"Desmontable con indicador LED",compatibility:"PC, PS5, PS4 y Nintendo Switch",img:"https://hyperx.com/cdn/shop/files/hyperx_cloud_iii_wireless_red_77z46aa_main_1.jpg?v=1775587372",url:"https://hyperx.com/products/hyperx-cloud-iii-wireless-gaming-headset",desc:"Modelo inalámbrico cómodo y muy conocido, con conexión de 2,4 GHz y autonomía anunciada de hasta 120 horas. HyperX lo marca como modelo descatalogado en su tienda estadounidense; revisa disponibilidad y precio.",bestFor:"Sesiones largas y juego diario sin preocuparte mucho por la batería.",worseFor:"Si buscas un modelo fácil de encontrar nuevo en tienda oficial.",pros:"Cómodo; autonomía anunciada muy alta.",cons:"Disponibilidad irregular; comprueba garantía y precio."},
+{id:"arctisnova7",name:"SteelSeries Arctis Nova 7 Wireless",brand:"SteelSeries",connection:"Inalámbrico",range:"Calidad-precio",price:"140–200 €",drivers:"Neodimio",mic:"ClearCast retráctil",compatibility:"PC, PlayStation, Switch y móvil (según versión)",img:"https://images.ctfassets.net/hmm5mo4qf4mf/6jGMZgO4dcDVNPi66mIn1H/1d7c65936a9805c12423486e6b11b3e7/arctis_nova_7_black_pdp_img_buy_03.png__1920x1080_crop-fit_optimize_subsampling-2-179.png?fit=scale&fm=webp&q=90&w=1920",url:"https://steelseries.com/es-es/gaming-headsets/arctis-nova-7?color=black&primaryPlatform=pc",desc:"Auriculares inalámbricos multiplataforma con conexión 2,4 GHz y Bluetooth simultáneo. Una opción versátil para jugar y escuchar audio desde el móvil.",bestFor:"Gaming diario, competitivo y alternar entre PC y móvil.",worseFor:"Si quieres gastar lo mínimo.",pros:"2,4 GHz y Bluetooth simultáneos; versátil.",cons:"Precio más alto que los modelos básicos."},
+{id:"prox2",name:"Logitech G PRO X 2 LIGHTSPEED",brand:"Logitech G",connection:"Inalámbrico",range:"Prémium",price:"180–240 €",drivers:"Grafeno de 50 mm",mic:"Cardioide desmontable con Blue VO!CE",compatibility:"PC, PlayStation y dispositivos compatibles",img:"https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-x-2-lightspeed/gallery/gallery-1-pro-x-2-lightspeed-gaming-headset-black.png",url:"https://www.logitech.com/es-es/shop/p/pro-x-2-wireless-headset",desc:"Auriculares inalámbricos de gama alta orientados al juego competitivo, con transductores de grafeno, LIGHTSPEED, Bluetooth y conexión de 3,5 mm. Logitech anuncia hasta 50 horas de batería.",bestFor:"Competitivo y uso diario prémium sin cable.",worseFor:"Si buscas la mejor relación calidad-precio o un casco barato.",pros:"Sonido detallado; varias formas de conexión.",cons:"Precio elevado; funciones avanzadas dependen del dispositivo."}
+,
+{id:"g335",name:"Logitech G335",brand:"Logitech G",connection:"Cable",range:"Económico",price:"50–60 €",drivers:"40 mm",mic:"Brazo abatible",compatibility:"PC, Xbox, PlayStation, Switch y móvil con 3,5 mm",img:"https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g335/g335-black-gallery-1.png",url:"https://www.logitech.com/es-es/shop/p/g335-gaming-headset",desc:"Casco ligero de 240 g, sencillo y cómodo para jugar y usar a diario. Conexión de 3,5 mm y controles integrados.",bestFor:"Uso diario, juegos casuales y sesiones largas con un casco ligero.",worseFor:"Si necesitas conexión inalámbrica o sonido envolvente avanzado.",pros:"Muy ligero; compatible con muchas plataformas.",cons:"Con cable y menos funciones que los modelos superiores."},
+{id:"cloudalpha",name:"HyperX Cloud Alpha",brand:"HyperX",connection:"Cable",range:"Calidad-precio",price:"70–100 €",drivers:"Doble cámara de 50 mm",mic:"Desmontable y con cancelación de ruido",compatibility:"PC, PS5, PS4, Xbox, Switch y móvil con 3,5 mm",img:"https://hyperx.com/cdn/shop/files/hyperx_cloud_alpha_blackred_1_main.jpg?v=1763563198",url:"https://hyperx.com/products/hyperx-cloud-alpha",desc:"Un clásico para jugar y escuchar música. Su estructura de aluminio y sus transductores de doble cámara buscan un sonido equilibrado.",bestFor:"Competitivo y uso diario si prefieres un casco con cable y construcción sólida.",worseFor:"Si quieres libertad inalámbrica o un diseño especialmente ligero.",pros:"Estructura resistente; micrófono desmontable; compatible con muchas plataformas.",cons:"Cableado; diseño algo voluminoso."},
+{id:"hs80max",name:"Corsair HS80 MAX Wireless",brand:"Corsair",connection:"Inalámbrico",range:"Calidad-precio",price:"140–170 €",drivers:"50 mm",mic:"Omnidireccional con reducción de ruido",compatibility:"PC, Mac, PlayStation y móvil",img:"https://assets.corsair.com/image/upload/c_pad,q_85,h_1920,w_1920,f_auto/products/Gaming-Headsets/hs80-max-wireless/steel-grey/HS80_MAX_WIRELESS_STEEL_GRAY_01.webp",url:"https://www.corsair.com/es/es/p/gaming-headsets/ca-9011295-eu/hs80-max-wireless-gaming-headset-steel-gray-eu-ca-9011295-eu",desc:"Inalámbrico con conexión de 2,4 GHz y Bluetooth, Dolby Atmos y micrófono omnidireccional. Pensado para jugar y usar a diario.",bestFor:"Gaming diario, chat y alternar entre PC y móvil.",worseFor:"Si tu prioridad es gastar poco o buscas un casco con cable sencillo.",pros:"2,4 GHz y Bluetooth; audio espacial Dolby Atmos.",cons:"Más caro y voluminoso que las opciones básicas."},
+{id:"logiprox",name:"Logitech G PRO X (con cable)",brand:"Logitech G",connection:"Cable",range:"Prémium",price:"90–120 €",drivers:"PRO-G de 50 mm",mic:"Desmontable con Blue VO!CE",compatibility:"PC, Xbox, PS5, Switch y móvil (según conexión)",img:"https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-x/pro-headset-gallery-1.png",url:"https://www.logitech.com/es-es/shop/p/pro-x-gaming-headset-blue-voice-mic-tech",desc:"Auriculares diseñados con enfoque competitivo, con sonido envolvente 7.1 y filtros Blue VO!CE para el micrófono en PC.",bestFor:"FPS, comunicación por voz y juego competitivo en PC.",worseFor:"Si quieres conexión inalámbrica o buscas algo económico.",pros:"Buen micrófono con Blue VO!CE en PC; estructura de acero y aluminio.",cons:"Cableado; las funciones avanzadas dependen de G HUB en PC."}
+];// Fotografías reales de producto (CDN de fabricantes o tiendas que muestran el modelo exacto).
 const MOUSEPAD_IMAGES={
  'wallhack-sp005':'https://wallhack.com/cdn/shop/files/2048x2048_WEB_PRODUCT-IMG-SP-005-white-GlassPad_01.png?v=1762955930&width=1600',
  'pulsar-superglide3':'https://eu.pulsar.gg/cdn/shop/files/Pulsar-Gaming-Gears-Superglide3-Glass-mousepad_L_black_top.png?v=1765992321',
@@ -714,11 +778,12 @@ function removeFavorite(type,id){
  renderFavorites();
 }
 function getFavoriteProduct(type,id){
- const list=type==='keyboard'?K:type==='mouse'?M:type==='mousepad'?MP:P;
+ const list=type==='headset'?H:type==='keyboard'?K:type==='mouse'?M:type==='mousepad'?MP:P;
  return list.find(x=>x.id===id);
 }
 function favoriteVisual(type,item){
- return type==='pad'?controllerPhoto(item.img,item.name):
+ return type==='headset'?photo(item.img,item.name,'headset-photo'):
+  type==='pad'?controllerPhoto(item.img,item.name):
   type==='keyboard'?photo(item.img,item.name,'keyboard-photo',keyboardArt(item)):
   type==='mouse'?mousePhoto(item):mousepadPhoto(item);
 }
@@ -729,14 +794,14 @@ function renderFavorites(){
  const valid=items.map(x=>({...x,item:getFavoriteProduct(x.type,x.id)})).filter(x=>x.item);
  document.getElementById('favoritesCounter').textContent=`${valid.length} producto${valid.length===1?'':'s'} guardado${valid.length===1?'':'s'}`;
  if(!valid.length){
-  host.innerHTML='<div class="favorite-empty">♥<br><strong>TODAVÍA NO TIENES FAVORITOS</strong><br>Abre la ficha de cualquier mando, teclado, ratón o mousepad y pulsa «AÑADIR A FAVORITOS».</div>';
+  host.innerHTML='<div class="favorite-empty">♥<br><strong>TODAVÍA NO TIENES FAVORITOS</strong><br>Abre la ficha de cualquier mando, teclado, ratón, mousepad o casco gaming y pulsa «AÑADIR A FAVORITOS».</div>';
   return;
  }
  host.innerHTML=valid.map(({type,id,item})=>`
   <article class="card">
    <div class="card-img">${favoriteVisual(type,item)}</div>
    <div class="card-body">
-    <div class="brand">${type==='pad'?'MANDO':type==='keyboard'?'TECLADO':type==='mouse'?'RATÓN':'MOUSEPAD'} · ${item.brand}</div>
+    <div class="brand">${type==='pad'?'MANDO':type==='keyboard'?'TECLADO':type==='mouse'?'RATÓN':type==='headset'?'CASCO':'MOUSEPAD'} · ${item.brand}</div>
     <h3>${item.name}</h3>
     <p>${item.desc}</p>
     <div class="card-actions">
@@ -749,7 +814,7 @@ function renderFavorites(){
 }
 
 function showDetails(type,id){
- const list=type==='keyboard'?K:type==='mouse'?M:type==='mousepad'?MP:P;
+ const list=type==='headset'?H:type==='keyboard'?K:type==='mouse'?M:type==='mousepad'?MP:P;
  const item=list.find(x=>x.id===id);if(!item)return;
  let visual='', specs=[];
  if(type==='pad'){
@@ -761,12 +826,15 @@ function showDetails(type,id){
  }else if(type==='mouse'){
   visual=mousePhoto(item);
   specs=[['Marca',item.brand],['Peso',item.weight+' g'],['Conexión',item.connection],['Forma',item.shape],['Sensor',item.sensor],['Polling rate',item.polling]];
+ }else if(type==='headset'){
+  visual=photo(item.img,item.name,'headset-photo');
+  specs=[['Marca',item.brand],['Conexión',item.connection],['Gama orientativa',item.range],['Precio orientativo',item.price],['Transductores',item.drivers],['Micrófono',item.mic],['Compatibilidad',item.compatibility]];
  }else{
   visual=mousepadPhoto(item);
   specs=[['Marca',item.brand],['Material',item.material],['Velocidad',item.speed],['Control / frenado',item.control],['Tamaño',item.size],['Gama',item.tier==='premium'?'Prémium':item.tier==='budget'?'Económico':'Calidad-precio']];
  }
- const titleType=type==='pad'?'MANDO':type==='keyboard'?'TECLADO':type==='mouse'?'RATÓN':'MOUSEPAD';
- document.getElementById('detailContent').innerHTML=`<div class="detail-top"><div class="detail-visual">${visual}</div><div><div class="detail-kicker">FICHA DEL PRODUCTO · ${titleType}</div><h2 class="detail-title" id="detailTitle">${item.name}</h2><p class="detail-description">${item.desc}</p><div class="detail-actions"><a class="btn primary" href="${item.url}" target="_blank" rel="noopener">WEB DEL FABRICANTE ↗</a><button id="detailFavoriteButton" class="btn favorite-toggle ${isFavorite(type,item.id)?'saved':''}" onclick="toggleFavorite('${type}','${item.id}')">${isFavorite(type,item.id)?'♥ AÑADIDO A FAVORITOS':'♡ AÑADIR A FAVORITOS'}</button><button class="btn secondary" onclick="closeDetails();${type==='pad'?'pickCompare':type==='keyboard'?'pickKeyboardCompare':type==='mouse'?'pickMouseCompare':'pickMousepadCompare'}('${item.id}')">COMPARAR</button></div></div></div><div class="detail-specs">${specs.map(([label,value])=>`<div class="detail-spec"><b>${label}</b><span>${value}</span></div>`).join('')}</div>`;
+ const titleType=type==='pad'?'MANDO':type==='keyboard'?'TECLADO':type==='mouse'?'RATÓN':type==='headset'?'CASCO':'MOUSEPAD';
+ document.getElementById('detailContent').innerHTML=`<div class="detail-top"><div class="detail-visual">${visual}</div><div><div class="detail-kicker">FICHA DEL PRODUCTO · ${titleType}</div><h2 class="detail-title" id="detailTitle">${item.name}</h2><p class="detail-description">${item.desc}</p><div class="detail-actions"><a class="btn primary" href="${item.url}" target="_blank" rel="noopener">WEB DEL FABRICANTE ↗</a><button id="detailFavoriteButton" class="btn favorite-toggle ${isFavorite(type,item.id)?'saved':''}" onclick="toggleFavorite('${type}','${item.id}')">${isFavorite(type,item.id)?'♥ AÑADIDO A FAVORITOS':'♡ AÑADIR A FAVORITOS'}</button><button class="btn secondary" onclick="closeDetails();${type==='pad'?'pickCompare':type==='keyboard'?'pickKeyboardCompare':type==='mouse'?'pickMouseCompare':type==='headset'?'pickHeadsetCompare':'pickMousepadCompare'}('${item.id}')">COMPARAR</button></div></div></div><div class="detail-specs">${specs.map(([label,value])=>`<div class="detail-spec"><b>${label}</b><span>${value}</span></div>`).join('')}</div>${type==='headset'?`<div class="detail-advice"><div class="detail-spec"><b>MEJOR PARA</b><span>${item.bestFor||'Gaming y uso diario.'}</span></div><div class="detail-spec"><b>MENOS IDEAL PARA</b><span>${item.worseFor||'Depende de tus preferencias.'}</span></div><div class="detail-spec"><b>VENTAJAS</b><span>${item.pros||'Diseño pensado para gaming.'}</span></div><div class="detail-spec"><b>DESVENTAJAS</b><span>${item.cons||'Revisa sus conexiones y compatibilidad.'}</span></div></div>`:''}`;
  const overlay=document.getElementById('detailOverlay');overlay.classList.add('open');document.body.style.overflow='hidden';
 }
 function closeDetails(){document.getElementById('detailOverlay').classList.remove('open');document.body.style.overflow='';}
@@ -774,6 +842,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetails()});
 function showKeyboard(id){showDetails('keyboard',id)}
 ['kSearch','kBrand','kSize','kSwitch'].forEach(id=>document.getElementById(id).addEventListener('input',renderKeyboards));
 
+function enterSite(){
+ const gate=document.getElementById('welcomeGate');
+ gate.classList.add('leaving');
+ document.body.classList.remove('welcome-locked');
+ setTimeout(()=>gate.remove(),500);
+}
 function go(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
@@ -794,7 +868,7 @@ function controllerArt(name){
 }
 function photo(img,name,cls="",fallbackHTML=""){
  const isKeyboard=cls.includes("keyboard-photo");
- const fallback=fallbackHTML || (isKeyboard ? `<div class="fallback"><span>⌨️</span><small>${name}</small></div>` : controllerArt(name));
+ const fallback=fallbackHTML || (isKeyboard ? `<div class="fallback"><span>⌨️</span><small>${name}</small></div>` : cls.includes("headset-photo") ? `<div class="fallback"><span>🎧</span><small>${name}</small></div>` : controllerArt(name));
  if(!img)return `<div class="image-fallback">${fallback}</div>`;
  const safeName=String(name).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
  const safeImg=String(img).replace(/&/g,"&amp;").replace(/"/g,"&quot;");
@@ -835,26 +909,38 @@ function compareHTML(p){
  <div class="compare-row"><b>Gama</b><span>${p.price}</span></div>
  <p class="reason">${p.desc}</p><a href="${p.url}" target="_blank" rel="noopener">CONSULTAR FABRICANTE ↗</a>`;
 }
+function headsetCardHTML(h){
+ return `<article class="card"><div class="card-img">${photo(h.img,h.name,'headset-photo')}</div><div class="card-body"><div class="brand">${h.brand.toUpperCase()} · ${h.range.toUpperCase()}</div><h3>${h.name}</h3><p>${h.desc}</p><div class="tags"><span>${h.connection}</span><span>${h.price}</span><span>${h.drivers}</span></div><div class="card-actions"><button class="btn secondary" onclick="showDetails('headset','${h.id}')">VER FICHA</button><button class="btn outline" onclick="pickHeadsetCompare('${h.id}')">COMPARAR</button></div></div></article>`;
+}
+function renderHeadsets(){
+ const q=document.getElementById('hSearch').value.toLowerCase(),b=document.getElementById('hBrand').value,c=document.getElementById('hConnection').value,r=document.getElementById('hRange').value;
+ const list=H.filter(h=>(h.name+' '+h.brand).toLowerCase().includes(q)&&(b==='all'||h.brand===b)&&(c==='all'||h.connection===c)&&(r==='all'||h.range===r));
+ document.getElementById('hCounter').textContent=`${list.length} cascos mostrados · ${H.length} en el catálogo`;
+ document.getElementById('headsetCards').innerHTML=list.map(headsetCardHTML).join('')||'<div class="note">No se han encontrado cascos con esos filtros.</div>';
+}
+['hSearch','hBrand','hConnection','hRange'].forEach(id=>document.getElementById(id).addEventListener('input',renderHeadsets));
 function fillCompare(){document.getElementById('compareType').value='pad';fillCompareOptions();}
 function fillCompareOptions(){
  let type=document.getElementById('compareType').value;
- let arr=type==='keyboard'?K:type==='mouse'?M:type==='mousepad'?MP:P;
- let label=type==='keyboard'?'TECLADO':type==='mouse'?'RATÓN':type==='mousepad'?'MOUSEPAD':'MANDO';
- let plural=type==='keyboard'?'TECLADOS':type==='mouse'?'RATONES':type==='mousepad'?'MOUSEPADS':'MANDOS';
+ let arr=type==='headset'?H:type==='keyboard'?K:type==='mouse'?M:type==='mousepad'?MP:P;
+ let label=type==='headset'?'CASCO':type==='keyboard'?'TECLADO':type==='mouse'?'RATÓN':type==='mousepad'?'MOUSEPAD':'MANDO';
+ let plural=type==='headset'?'CASCOS':type==='keyboard'?'TECLADOS':type==='mouse'?'RATONES':type==='mousepad'?'MOUSEPADS':'MANDOS';
  document.getElementById('compareTitle').textContent=`COMPARADOR DE ${plural}`;
  document.getElementById('compareLabelA').textContent=`${label} A`;
  document.getElementById('compareLabelB').textContent=`${label} B`;
  ['compareA','compareB'].forEach(id=>document.getElementById(id).innerHTML=arr.map(p=>`<option value="${p.id}">${p.name}</option>`).join(''));
- document.getElementById('compareA').value=type==='keyboard'?K[0].id:type==='mouse'?M[0].id:type==='mousepad'?MP[0].id:'g78k';
- document.getElementById('compareB').value=type==='keyboard'?K[1].id:type==='mouse'?M[1].id:type==='mousepad'?MP[1].id:'g7pro';
+ document.getElementById('compareA').value=type==='headset'?H[0].id:type==='keyboard'?K[0].id:type==='mouse'?M[0].id:type==='mousepad'?MP[0].id:'g78k';
+ document.getElementById('compareB').value=type==='headset'?H[1].id:type==='keyboard'?K[1].id:type==='mouse'?M[1].id:type==='mousepad'?MP[1].id:'g7pro';
  renderCompare();
 }
 function keyboardCompareHTML(k,includePhoto=true){return `${includePhoto?`<div class="compare-img">${photo(k.img,k.name,"keyboard-photo",keyboardArt(k))}</div>`:""}<div class="compare-row"><b>Marca</b><span>${k.brand}</span></div><div class="compare-row"><b>Formato</b><span>${k.size}</span></div><div class="compare-row"><b>Switch</b><span>${k.switch}</span></div><div class="compare-row"><b>Rapid Trigger</b><span>${k.rapid}</span></div><div class="compare-row"><b>Polling rate anunciado</b><span>${k.polling}</span></div><div class="compare-row"><b>Conexión</b><span>${k.connection}</span></div><div class="compare-row"><b>Gama orientativa</b><span>${k.price}</span></div><p class="reason">${k.desc}</p><a href="${k.url}" target="_blank" rel="noopener">CONSULTAR FABRICANTE ↗</a>`;}
 function mouseCompareHTML(m){return `<div class="compare-img mouse-compare-img">${mousePhoto(m)}</div><div class="compare-row"><b>Marca</b><span>${m.brand}</span></div><div class="compare-row"><b>Peso</b><span>${m.weight} g</span></div><div class="compare-row"><b>Forma</b><span>${m.shape}</span></div><div class="compare-row"><b>Sensor</b><span>${m.sensor}</span></div><div class="compare-row"><b>Polling rate anunciado</b><span>${m.polling}</span></div><div class="compare-row"><b>Conexión</b><span>${m.connection}</span></div><p class="reason">${m.desc}</p><a href="${m.url}" target="_blank" rel="noopener">CONSULTAR FABRICANTE ↗</a>`;}
+function headsetCompareHTML(h){return `<div class="compare-img">${photo(h.img,h.name,'headset-photo')}</div><div class="compare-row"><b>Marca</b><span>${h.brand}</span></div><div class="compare-row"><b>Conexión</b><span>${h.connection}</span></div><div class="compare-row"><b>Gama</b><span>${h.range}</span></div><div class="compare-row"><b>Precio orientativo</b><span>${h.price}</span></div><div class="compare-row"><b>Transductores</b><span>${h.drivers}</span></div><div class="compare-row"><b>Micrófono</b><span>${h.mic}</span></div><div class="compare-row"><b>Compatibilidad</b><span>${h.compatibility}</span></div><p class="reason">${h.desc}</p><a href="${h.url}" target="_blank" rel="noopener">CONSULTAR FABRICANTE ↗</a>`;}
 function mousepadCompareHTML(p){return `<div class="mp-compare-photo">${mousepadPhoto(p)}</div><div class="compare-row"><b>Marca</b><span>${p.brand}</span></div><div class="compare-row"><b>Material</b><span>${p.material}</span></div><div class="compare-row"><b>Velocidad</b><span>${p.speed}</span></div><div class="compare-row"><b>Control / frenado</b><span>${p.control}</span></div><div class="compare-row"><b>Tamaño</b><span>${p.size}</span></div><div class="compare-row"><b>Gama</b><span>${p.tier==='premium'?'Prémium':p.tier==='budget'?'Económico':'Calidad-precio'}</span></div><p class="reason">${p.desc}</p><a href="${p.url}" target="_blank" rel="noopener">CONSULTAR MARCA ↗</a>`;}
 function renderCompare(){
  let type=document.getElementById('compareType').value,aId=document.getElementById('compareA').value,bId=document.getElementById('compareB').value;
- if(type==='keyboard'){let a=K.find(p=>p.id===aId),b=K.find(p=>p.id===bId);if(a&&b){document.getElementById('detailA').innerHTML=keyboardCompareHTML(a);document.getElementById('detailB').innerHTML=keyboardCompareHTML(b);}}
+ if(type==='headset'){let a=H.find(p=>p.id===aId),b=H.find(p=>p.id===bId);if(a&&b){document.getElementById('detailA').innerHTML=headsetCompareHTML(a);document.getElementById('detailB').innerHTML=headsetCompareHTML(b);}}
+ else if(type==='keyboard'){let a=K.find(p=>p.id===aId),b=K.find(p=>p.id===bId);if(a&&b){document.getElementById('detailA').innerHTML=keyboardCompareHTML(a);document.getElementById('detailB').innerHTML=keyboardCompareHTML(b);}}
  else if(type==='mouse'){let a=M.find(p=>p.id===aId),b=M.find(p=>p.id===bId);if(a&&b){document.getElementById('detailA').innerHTML=mouseCompareHTML(a);document.getElementById('detailB').innerHTML=mouseCompareHTML(b);}}
  else if(type==='mousepad'){let a=MP.find(p=>p.id===aId),b=MP.find(p=>p.id===bId);if(a&&b){document.getElementById('detailA').innerHTML=mousepadCompareHTML(a);document.getElementById('detailB').innerHTML=mousepadCompareHTML(b);}}
  else{let a=P.find(p=>p.id===aId),b=P.find(p=>p.id===bId);if(a&&b){document.getElementById('detailA').innerHTML=compareHTML(a);document.getElementById('detailB').innerHTML=compareHTML(b);}}
@@ -862,6 +948,7 @@ function renderCompare(){
 function pickCompare(id){document.getElementById('compareType').value='pad';fillCompareOptions();document.getElementById('compareA').value=id;go('compare');renderCompare();}
 function pickKeyboardCompare(id){document.getElementById('compareType').value='keyboard';fillCompareOptions();document.getElementById('compareA').value=id;go('compare');renderCompare();}
 function pickMouseCompare(id){document.getElementById('compareType').value='mouse';fillCompareOptions();document.getElementById('compareA').value=id;go('compare');renderCompare();}
+function pickHeadsetCompare(id){document.getElementById('compareType').value='headset';fillCompareOptions();document.getElementById('compareA').value=id;go('compare');renderCompare();}
 function pickMousepadCompare(id){document.getElementById('compareType').value='mousepad';fillCompareOptions();document.getElementById('compareA').value=id;go('compare');renderCompare();}
 document.getElementById('compareType').onchange=fillCompareOptions;document.getElementById('compareA').onchange=renderCompare;document.getElementById('compareB').onchange=renderCompare;
 
@@ -896,7 +983,6 @@ const Q=[
 {key:"platform",title:"¿Dónde juegas?",desc:"Elige tu plataforma principal.",opts:[["PC","🖥️","PC","Juego en ordenador."],["Xbox","🟩","Xbox","Juego en Xbox."],["PS5","🔵","PlayStation 5","Juego en PS5."],["PS4","🔵","PlayStation 4","Juego en PS4."],["Switch","🔴","Nintendo Switch","Juego en Switch."]]},
 {key:"level",title:"¿Cuál es tu nivel?",desc:"Queremos adaptar la recomendación a tu experiencia.",opts:[["casual","🎮","Casual","Juego para divertirme."],["advanced","⚡","Avanzado","Tengo experiencia y buenas mecánicas."],["competitive","🏆","Competitivo","Juego rankeds y torneos."]]},
 {key:"style",title:"¿Cómo juegas?",desc:"Elige el estilo que más se parece a ti.",opts:[["aggressive","🔥","Agresivo","Busco peleas y presiono."],["smart","🧠","Estratégico","Pienso las jugadas."],["balanced","⚖️","Equilibrado","Me adapto a cada situación."]]},
-{key:"grip",title:"¿Cómo sujetas el mando cuando juegas?",desc:"El agarre claw consiste en arquear los dedos para pulsar los botones frontales con más facilidad. Elige lo que más se parezca a tu forma de jugar.",opts:[["claw","🦀","Sí, juego claw","Sujeto el mando con los dedos arqueados."],["standard","🎮","Agarre normal","Sujeto el mando de forma tradicional."],["mixed","🔀","Voy cambiando","Depende del juego o de la situación."],["unknown","❔","No lo sé","Nunca me he fijado en cómo lo sujeto."]]},
 {key:"priority",title:"¿Qué valoras más?",desc:"Puedes elegir hasta dos prioridades.",multi:true,max:2,opts:[["aim","🎯","Aim","Control fino del stick."],["mechanics","⚡","Mecánicas","Ediciones y construcciones."],["comfort","🤲","Comodidad","Agarre y ergonomía."],["response","🚀","Respuesta","Botones y gatillos rápidos."]]},
 {key:"paddles",title:"¿Cuántos controles extra quieres?",desc:"Piensa en cuántos usarías realmente.",opts:[["none","➖","Ninguno","No los necesito."],["two","2️⃣","Dos","Con dos me basta."],["four","4️⃣","Cuatro o más","Quiero varios controles extra."]]},
 {key:"buttons",title:"¿Qué tacto prefieres?",desc:"No hay una respuesta mejor: depende de tus gustos.",opts:[["mechanical","⌨️","Mecánicos","Clic marcado y definido."],["membrane","☁️","Membrana","Pulsación más suave."],["any","🔀","Me da igual","Me adapto a ambos."]]},
@@ -1048,7 +1134,7 @@ function results(){
  document.getElementById("results").style.display="block";
  if(!ranked.length){document.getElementById("resultIntro").textContent="No hay modelos compatibles con esa plataforma en el catálogo.";return}
  let best=ranked[0];
- document.getElementById("resultIntro").textContent=`Tu mejor coincidencia es ${best.p.name}. La puntuación compara tus preferencias con las características registradas. Tu agarre indicado: ${ans.grip==="claw"?"claw":ans.grip==="standard"?"normal":ans.grip==="mixed"?"variable":"no especificado"}. No mide tu habilidad ni garantiza mejores resultados.`;
+ document.getElementById("resultIntro").textContent=`Tu mejor coincidencia es ${best.p.name}. La puntuación compara tus preferencias con las características registradas. No mide tu habilidad ni garantiza mejores resultados.`;
  document.getElementById("bestResult").innerHTML=`<article class="result-card best"><div class="brand">MEJOR COINCIDENCIA</div><h3>${best.p.name}</h3><div class="result-photo">${controllerPhoto(best.p.img,best.p.name)}</div><div class="score">${best.s}%</div><div class="meter"><div style="width:${best.s}%"></div></div><p class="reason">${best.p.desc}</p>${compareHTML(best.p)}</article>`;
  document.getElementById("alternatives").innerHTML=ranked.slice(1,6).map(x=>`<article class="result-card"><div class="brand">${x.s}% DE COINCIDENCIA</div><h3>${x.p.name}</h3><p class="reason">${x.p.desc}</p><a href="${x.p.url}" target="_blank" rel="noopener">CONSULTAR FABRICANTE ↗</a></article>`).join("");
 }
@@ -1062,6 +1148,7 @@ drawQ();
 
 renderMice();
 renderMousepads();
+renderHeadsets();
 // Cargar los favoritos guardados también al entrar o recargar la web.
 renderFavorites();
 </script>
